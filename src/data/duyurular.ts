@@ -10,7 +10,7 @@ export const baslangicDuyurulari = [
   {
     title: "Tüm Adayların ve Eğitim Kurumlarının Dikkatine: 2027'nin İlk Sınavı",
     summary:
-      "EGM, 2027 yılının ilk sınavıyla ilgili adaylara ve eğitim kurumlarına duyuru yaptı. Kesin tarih ve ayrıntılar için EGM duyurusuna bakın.",
+      "Eğitim bitiş tarihi 15 Ocak 2027 olan 125. Temel ve 101. Yenileme Eğitimi sınavı 21 Şubat 2027 Pazar günü yapılacak.",
     link: EGM + "tum-adaylarin-ve-egitim-kurumlarinin-dikkatine-2411",
     publishDate: "2026-11-24",
   },

@@ -126,9 +126,10 @@ export const varsayilanTakvim: Takvim = {
       ],
     },
     {
-      // Takvim açıklanınca tarihler panelden girilir; boşken sitede "henüz açıklanmadı" yazar
+      // EGM duyurusu: 125. Temel / 101. Yenileme 21 Şubat 2027 (eğitim bitişi 15 Ocak 2027).
+      // Sonraki tarihler açıklandıkça panelden (Sınav Takvimi) eklenir.
       yil: "2027",
-      sinavlar: [],
+      sinavlar: [{ tarih: "2027-02-21", temel: "125. Temel", yenileme: "101. Yenileme" }],
     },
   ],
 };

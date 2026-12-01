@@ -114,7 +114,7 @@ export const defaultCourses: Course[] = [
     slug: "silahsiz-yenileme-egitimi",
     title: "Silahsız Yenileme Eğitimi",
     description: "Silahsız özel güvenlik kimlik kartının süresini uzatmak için yenileme eğitimi.",
-    image: gorsel("yenileme"),
+    image: gorsel("silahsiz-yenileme"),
     duration: "50 saat",
     price: 7500,
     curriculum: [],
@@ -136,7 +136,7 @@ export const defaultCourses: Course[] = [
     title: "Silah Fark Eğitimi",
     description:
       "Silahsız özel güvenlik kimlik kartı olanların kartlarını silahlıya çevirmek için aldığı eğitim. Hukuk, ilk yardım ve iletişim derslerinden muaftır; eğitim silah bilgisi ve atış üzerinedir.",
-    image: gorsel("silahli"),
+    image: gorsel("silah-fark"),
     duration: "20 saat",
     price: 5000,
     curriculum: [

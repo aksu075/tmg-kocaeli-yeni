@@ -121,23 +121,6 @@ const AnnouncementsManagePage = () => {
     }
   };
 
-  // Veritabanı boşken sitede görünen EGM duyurularını kalıcı kayda çevirir
-  const egmDuyurulariniEkle = async () => {
-    setSaving(true);
-    try {
-      for (const d of [...baslangicDuyurulari].reverse()) {
-        const { _id, ...veri } = d;
-        await announcementsApi.create(veri);
-      }
-      toast.success("EGM duyuruları eklendi");
-      fetchAnnouncements();
-    } catch {
-      toast.error("Duyurular eklenemedi");
-    } finally {
-      setSaving(false);
-    }
-  };
-
   return (
     <AdminLayout>
       <div className="space-y-6">
@@ -155,11 +138,8 @@ const AnnouncementsManagePage = () => {
             <CardContent className="p-8 text-center text-gray-500 space-y-4">
               <p>
                 Henüz duyuru eklenmemiş. Sitede şu an EGM'nin son {baslangicDuyurulari.length} duyurusu gösteriliyor.
-                Bunları düzenleyip silebilmek için panele ekleyebilir ya da yukarıdaki butonla kendi duyurunuzu yazabilirsiniz.
+                "Yeni Duyuru" ile ilk duyurunuzu eklediğinizde sitede yalnızca sizin girdiğiniz duyurular görünür.
               </p>
-              <Button variant="outline" onClick={egmDuyurulariniEkle} disabled={saving}>
-                {saving ? "Ekleniyor..." : "EGM duyurularını panele ekle"}
-              </Button>
             </CardContent>
           </Card>
         ) : (

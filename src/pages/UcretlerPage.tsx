@@ -3,6 +3,7 @@ import { Wallet, Info } from "lucide-react";
 import Layout from "@/components/Layout";
 import SayfaBaslik, { useSayfa } from "@/components/SayfaBaslik";
 import { useCourses } from "@/hooks/use-courses";
+import { kursUcreti } from "@/data/courses";
 import { useHarclar } from "@/hooks/use-icerik";
 import { varsayilanHarclar } from "@/data/icerik";
 
@@ -41,10 +42,10 @@ const UcretlerPage = () => {
                 <li key={c._id || c.id} className="flex items-center justify-between gap-4 py-3">
                   <div>
                     <p className="font-semibold text-tmg-dark">{c.title}</p>
-                    <p className="text-sm text-gray-500">{c.duration}</p>
+                    <p className="text-sm text-gray-500">{/^\d+$/.test((c.duration || "").trim()) ? `${c.duration.trim()} saat` : c.duration}</p>
                   </div>
                   <p className="text-lg font-bold text-tmg-primary whitespace-nowrap">
-                    {typeof c.price === "number" ? tl(c.price) : c.price}
+                    {kursUcreti(c.price)}
                   </p>
                 </li>
               ))}

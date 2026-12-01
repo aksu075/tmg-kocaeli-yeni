@@ -1,6 +1,6 @@
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
 import { coursesApi } from "@/lib/api";
-import { defaultCourses } from "@/data/courses";
+import { defaultCourses, kurslariTamamla } from "@/data/courses";
 
 export const useCourses = () => {
   return useQuery({
@@ -8,7 +8,7 @@ export const useCourses = () => {
     queryFn: async () => {
       try {
         const data = await coursesApi.getAll();
-        return data.length > 0 ? data : defaultCourses;
+        return data.length > 0 ? kurslariTamamla(data) : defaultCourses;
       } catch {
         return defaultCourses;
       }

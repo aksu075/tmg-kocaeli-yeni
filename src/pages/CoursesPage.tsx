@@ -1,27 +1,21 @@
 import { useEffect, useRef, useState } from "react";
 import { Course } from "@/types";
+import { kursTuru, kursUcreti } from "@/data/courses";
 
 // Karşılaştırma tablosunda "kimler katılır" sütunu: şartlar mevzuattan gelir, eğitimin adından anlaşılır
 const kimlerKatilir = (c: Course) => {
-  // Panelde adlar Türkçe karaktersiz de yazılmış olabilir ("Silahli", "Silahsiz")
-  const t = c.title
-    .toLocaleLowerCase("tr-TR")
-    .replace(/[ıi̇]/g, "i")
-    .replace(/ş/g, "s")
-    .replace(/ğ/g, "g")
-    .replace(/ü/g, "u")
-    .replace(/ö/g, "o")
-    .replace(/ç/g, "c");
-  if (t.includes("yenileme")) return "Kimlik kartının süresi dolacak görevliler";
-  if (t.includes("silahsiz")) return "18 yaş, en az ortaokul mezunu";
-  if (t.includes("silahli")) return "21 yaş, en az lise mezunu";
+  const tur = kursTuru(c.title);
+  if (tur === "silah-fark") return "Silahsız kartı olanlar (21 yaş, lise mezunu)";
+  if (tur.endsWith("yenileme")) return "Kimlik kartının süresi dolacak görevliler";
+  if (tur === "silahsiz") return "18 yaş, en az ortaokul mezunu";
+  if (tur === "silahli") return "21 yaş, en az lise mezunu";
   return "–";
 };
 
 // "50" gibi yalnız sayı girilmişse "50 saat" yazılır
 const sureYaz = (s: string) => (/^\d+$/.test((s || "").trim()) ? `${s.trim()} saat` : s);
 
-const ucretYaz = (p: Course["price"]) => (typeof p === "number" ? (p > 0 ? `${p.toLocaleString("tr-TR")} TL` : "Arayın") : p || "Arayın");
+const ucretYaz = kursUcreti;
 import Layout from "@/components/Layout";
 import { Button } from "@/components/ui/button";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
@@ -49,7 +43,7 @@ const CoursesPage = () => {
 
   useEffect(() => {
     document.title = "Kurslarımız | TMG Güvenlik Eğitim Kurumu";
-    document.querySelector('meta[name="description"]')?.setAttribute("content", 'Temel silahlı, temel silahsız ve yenileme eğitimleri: süreler, ücretler, başvuru koşulları ve kayıt için gerekli belgeler.');
+    document.querySelector('meta[name="description"]')?.setAttribute("content", 'Temel silahlı, temel silahsız, yenileme ve silah fark eğitimleri: süreler, ücretler, başvuru koşulları ve kayıt için gerekli belgeler.');
   }, []);
 
   return (
@@ -223,9 +217,7 @@ const CoursesPage = () => {
                                 Ücret
                               </span>
                               <p className="font-bold text-sm">
-                                {typeof course.price === "number"
-                                  ? `${course.price.toLocaleString("tr-TR")} TL`
-                                  : course.price}
+                                {kursUcreti(course.price)}
                               </p>
                             </div>
                           </div>

@@ -1,5 +1,6 @@
 import { Link } from "react-router-dom";
 import { useCourses } from "@/hooks/use-courses";
+import { kursUcreti } from "@/data/courses";
 import { Clock, ArrowRight } from "lucide-react";
 
 const FeaturedCourses = () => {
@@ -61,9 +62,7 @@ const FeaturedCourses = () => {
                       Ücret
                     </span>
                     <p className="text-lg font-bold text-tmg-primary">
-                      {typeof course.price === "number"
-                        ? `${course.price.toLocaleString("tr-TR")} TL`
-                        : course.price}
+                      {kursUcreti(course.price)}
                     </p>
                   </div>
                   <Link

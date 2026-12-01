@@ -32,9 +32,9 @@ Kurs bilgileri veritabanındadır; panelde **Kurslar** ekranından düzeltilir.
 - **Silahsız temel eğitim, öğrenim şartı:** "En az ilkokul mezunu olmak" yerine "En az sekiz yıllık ilköğretim (ortaokul) mezunu olmak" (5188 sayılı Kanun md. 10/b).
 - **Açıklamalar ve ders adları:** Türkçe karakterler eksik ("Ozel Guvenlik Hukuku", "Ilk Yardim" vb.). Doğru yazımlar `src/data/courses.ts` içinde.
 - **Yenileme eğitimlerinin belge listesi:** Şu an "Başvuru Koşulları" alanında duruyor. Bu maddeler yeni **Kayıt İçin Gerekli Belgeler** alanına taşınmalı.
-- **Temel eğitimlerin belge listesi:** Kurumdan alınıp aynı alana girilmeli.
-- **Silah fark eğitimi:** Kurs olarak eklenmeli (süre, ücret, şartlar ve belgeler kurumdan).
-- **Silahlı kurs görseli:** Üzerinde "YALOVA" yazıyor; istenirse değiştirilir.
+- **Temel eğitimlerin belge listesi:** Panelde boşken sitede `src/data/courses.ts` içindeki liste görünür. Panelden girilirse panelde yazan geçerli olur.
+- **Silah fark eğitimi (20 saat, 5.000 TL):** Panelde yokken sitede `src/data/courses.ts` içindeki bilgiyle görünür. Panelden düzenlenebilmesi için **Kurslar → Yeni Kurs** ile aynı bilgiler bir kez girilmeli; girildikten sonra sitede paneldeki görünür.
+- **Silahlı kurs görseli:** Üzerinde "YALOVA" yazıyor; yeni görsel panelde kursu düzenlerken yüklenir.
 
 ## Kodda yapılan değişiklikler
 
@@ -96,6 +96,6 @@ Kurs bilgileri veritabanındadır; panelde **Kurslar** ekranından düzeltilir.
 
 ## Açık kalanlar
 
-- **Logo:** Artık sitenin kendi dosyası (`public/logo.png`); başka siteden yüklenmiyor. Şube adı olmayan bir logo istenirse aynı adla değiştirmek yeterli.
+- **Logo:** Şube adı olmayan yeni logo `public/logo.png`; başka siteden yüklenmiyor. Değiştirmek için aynı adla yeni dosya koymak yeterli.
+- **Facebook:** Google'a bildirilen eski Facebook adresi (başka firmaya ait) kaldırıldı. Kurumun kendi sayfası açılırsa `index.html` içine `sameAs` olarak eklenebilir.
 - **KVKK metni:** Bir hukukçunun gözden geçirmesi önerilir.
-- **Facebook sayfası:** `index.html` içinde Google'a bildirilen `facebook.com/tmgyozelguvenlikegitimkurumu` adresinin kurumun kendi sayfası olduğu teyit edilmeli; değilse `sameAs` satırı silinmeli.

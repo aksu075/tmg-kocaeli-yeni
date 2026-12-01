@@ -8,7 +8,7 @@ const EGM = "https://www.egm.gov.tr/ozelguvenlik/";
 
 export const baslangicDuyurulari = [
   {
-    title: "Tüm Adayların ve Eğitim Kurumlarının Dikkatine: 2027'nin İlk Sınavı",
+    title: "2027 Sınav Takvimi",
     summary:
       "Eğitim bitiş tarihi 15 Ocak 2027 olan 125. Temel ve 101. Yenileme Eğitimi sınavı 21 Şubat 2027 Pazar günü yapılacak.",
     link: EGM + "tum-adaylarin-ve-egitim-kurumlarinin-dikkatine-2411",

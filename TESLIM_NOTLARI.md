@@ -34,7 +34,7 @@ Kurs bilgileri veritabanındadır; panelde **Kurslar** ekranından düzeltilir.
 - **Yenileme eğitimlerinin belge listesi:** Şu an "Başvuru Koşulları" alanında duruyor. Bu maddeler yeni **Kayıt İçin Gerekli Belgeler** alanına taşınmalı.
 - **Temel eğitimlerin belge listesi:** Panelde boşken sitede `src/data/courses.ts` içindeki liste görünür. Panelden girilirse panelde yazan geçerli olur.
 - **Silah fark eğitimi (20 saat, 5.000 TL):** Panelde yokken sitede `src/data/courses.ts` içindeki bilgiyle görünür. Panelden düzenlenebilmesi için **Kurslar → Yeni Kurs** ile aynı bilgiler bir kez girilmeli; girildikten sonra sitede paneldeki görünür.
-- **Silahlı kurs görseli:** Üzerinde "YALOVA" yazıyor; yeni görsel panelde kursu düzenlerken yüklenir.
+- **Kurs görselleri:** Yeni görseller `public/kurslar/` içinde (silahlı: poligon, silahsız: bina girişi, yenileme: sınıf). Paneldeki eski görseller (biri üzerinde "YALOVA" yazan) sitede otomatik olarak bunlarla değişir. Panelden bir kursa yeni görsel yüklenirse o geçerli olur.
 
 ## Kodda yapılan değişiklikler
 
